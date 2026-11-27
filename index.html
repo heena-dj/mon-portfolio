@@ -3,227 +3,449 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>Heena Djiva — Portfolio BTS SIO SLAM</title>
+  <!-- Google Fonts : Playfair Display & Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Icons Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- CSS Personnalisé -->
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-main: #fcf9f5;
+      --primary-dark: #2c221e;
+      --accent-color: #c86d51;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-main) !important;
+      color: var(--primary-dark) !important;
+      margin: 0;
+      padding-top: 90px;
+    }
+
+    /* --- Navigation --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--bg-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      z-index: 1000;
+      border-bottom: 1px solid #e8e2d5;
+    }
+    .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .nav-menu {
+      display: flex;
+      gap: 25px;
+    }
+    .nav-link-custom {
+      color: #796e65 !important;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .nav-link-custom:hover {
+      color: var(--accent-color) !important;
+    }
+
+    /* --- Sections Générales --- */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid #e8e2d5;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    /* --- Accueil (Centré) --- */
+    .hero-section {
+      background-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+      min-height: calc(100vh - 90px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #f4ece1 !important;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: #d1c7bd !important;
+      line-height: 1.8;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .btn-cv {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #c86d51;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      transition: all 0.3s;
+    }
+    .btn-cv:hover {
+      background-color: #c86d51;
+      color: #ffffff;
+    }
+
+    /* --- Cartes Projets --- */
+    .project-card {
+      border: none;
+      border-radius: 16px;
+      background: #ffffff;
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    /* --- Timeline --- */
+    .timeline-container {
+      border-left: 2px solid #d1c7bd;
+      padding-left: 30px;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 700px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -37px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      border: 2px solid var(--bg-main);
+    }
+    .timeline-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      letter-spacing: 0.5px;
+    }
+
+    /* --- Contact & Footer --- */
+    .contact-section {
+      background-color: var(--primary-dark) !important;
+      color: #ffffff !important;
+    }
+    .footer-col-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #f4ece1;
+    }
+    .social-icon {
+      color: #ffffff;
+      background-color: #3e322d;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .social-icon:hover {
+      background-color: var(--accent-color);
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-light navbar-light-custom fixed-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-primary nav-link-custom" href="#" data-target="accueil">
-        <i class="bi bi-code-slash me-2"></i>Portfolio SLAM
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto fw-semibold">
-          <li class="nav-item"><a class="nav-link text-dark nav-link-custom active" href="#" data-target="accueil">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link text-dark nav-link-custom" href="#" data-target="rp1">RP1 - SuperCar</a></li>
-          <li class="nav-item"><a class="nav-link text-dark nav-link-custom" href="#" data-target="rp2">RP2 - CineTrack</a></li>
-          <li class="nav-item"><a class="nav-link text-dark nav-link-custom" href="#" data-target="stage">Stage RJ5Z</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <!-- Barre de Navigation -->
+  <header class="site-header fixed-top shadow-sm">
+    <div class="brand-title">Heena Djiva</div>
+    <nav class="nav-menu">
+      <a href="#accueil" class="nav-link-custom">ACCUEIL</a>
+      <a href="#projets" class="nav-link-custom">PROJETS</a>
+      <a href="#formation" class="nav-link-custom">FORMATION</a>
+      <a href="#experiences" class="nav-link-custom">EXPÉRIENCES</a>
+      <a href="#competences" class="nav-link-custom">COMPÉTENCES</a>
+      <a href="#contact" class="nav-link-custom">CONTACT</a>
+    </nav>
+  </header>
 
-  <main id="contenu-principal">
+  <main>
 
-    <!-- Section Accueil -->
-    <section id="accueil" class="page-section py-5 bg-white-section text-dark border-bottom vh-100 d-flex align-items-center">
-      <div class="container pt-5 text-center">
-        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6 mb-3">
-          BTS SIO Option SLAM
-        </span>
-        <h1 class="display-4 fw-bold text-dark">Développeuse Web & Applicatif</h1>
-        <p class="lead text-secondary col-md-8 mx-auto mt-3">
-          Bienvenue sur mon portfolio. Étudiante en 2ème année de Brevet de Technicien Supérieur - Services Informatiques aux Organisations. Spécialisée dans la conception, le développement de solutions logicielles et l'administration de bases de données.
+    <!-- ================= 1. ACCUEIL (Centré) ================= -->
+    <section id="accueil" class="hero-section">
+      <div class="container text-center px-4">
+        <h1 class="hero-subtitle">Développeuse Web & Logicielle</h1>
+        <p class="hero-desc mb-4">
+          Passionnée par le développement, je conçois des solutions web et logicielles qui allient fonctionnalité et design.<br>
+          Étudiante en 2ème année de BTS SIO option SLAM à la MCCI Business School.
         </p>
-        
-      </div>
-    </section>
-
-    <!-- Section RP1 : SuperCar-Web -->
-    <section id="rp1" class="page-section d-none py-5 bg-light-section border-bottom">
-      <div class="container py-4">
-        <div class="row align-items-center">
-          <div class="col-lg-6 mb-4 mb-lg-0">
-            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill mb-3">
-              Réalisation Professionnelle 1
-            </span>
-            <h2 class="fw-bold mb-3 text-dark">SuperCar-Web</h2>
-            
-            <div class="mb-3">
-              <h5 class="text-dark fs-6 fw-bold"><i class="bi bi-info-circle text-success me-2"></i>Contexte du projet</h5>
-              <p class="text-secondary small">
-                Développement d'une application web full-stack pour une concession de véhicules de luxe. Le projet répond au besoin de digitaliser le catalogue, de permettre aux clients de réserver des essais en ligne et de fournir aux administrateurs un espace de gestion sécurisé avec contrôle d'accès basé sur les rôles (RBAC).
-              </p>
-            </div>
-
-            <h5 class="mt-4 text-dark fs-6 fw-bold">Documents & Ressources</h5>
-            <div class="list-group shadow-sm">
-              <a href="docs/Contexte_SuperCar.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-pdf text-warning fs-4 me-3"></i>
-                <div>
-                  <strong>Contexte du Projet</strong>
-                </div>
-              </a>
-              <a href="https://www.canva.com/design/DAHaCN2HKjI/vnPOwqtinED_Rl3PIh591A/view" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-slides text-success fs-4 me-3"></i>
-                <div>
-                  <strong>Présentation Canva</strong>
-                </div>
-              </a>
-              <a href="docs/Fiche_Descriptive_SuperCar.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-pdf text-danger fs-4 me-3"></i>
-                <div>
-                  <strong>Fiche Descriptive</strong>
-                </div>
-              </a>
-              <a href="docs/Rapport_Projet_SuperCar.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-text text-primary fs-4 me-3"></i>
-                <div>
-                  <strong>Rapport de Projet</strong>
-                </div>
-              </a>
-              <a href="docs/Schema_de_donnees.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-text text-primary fs-4 me-3"></i>
-                <div>
-                  <strong>Schèma de données</strong>
-                </div>
-              </a>
-            </div>
-          </div>
-
-      
+        <div>
+          <a href="docs/Heena_djiva_CV.pdf" class="btn btn-cv px-4 py-2" target="_blank">TÉLÉCHARGER MON CV</a>
         </div>
       </div>
     </section>
 
-    <!-- Section RP2 : CineTrack -->
-    <section id="rp2" class="page-section d-none py-5 bg-white-section border-bottom">
-      <div class="container py-4">
-        <div class="row align-items-center flex-row-reverse">
-          <div class="col-lg-6 mb-4 mb-lg-0">
-            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 rounded-pill mb-3">
-              Réalisation Professionnelle 2
-            </span>
-            <h2 class="fw-bold mb-3 text-dark">CineTrack</h2>
-            
-            <div class="mb-3">
-              <h5 class="text-dark fs-6 fw-bold"><i class="bi bi-info-circle text-warning me-2"></i>Contexte du projet</h5>
-              <p class="text-secondary small">
-                Conception et développement d'une application desktop en Java et PostgreSQL dédiée à la gestion globale d'une structure cinématographique (billetterie, attribution des salles). Architecture MVC.
-              </p>
-            </div>
-
-            <h5 class="mt-4 text-dark fs-6 fw-bold">Documents & Ressources</h5>
-            <div class="list-group shadow-sm">
-              <a href="docs/Contexte_CineTrack.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-pdf text-warning fs-4 me-3"></i>
-                <div>
-                  <strong>Contexte du Projet </strong>
-                </div>
-              </a>
-              <a href="https://www.canva.com/design/DAHaOC4L5o4/27PAHff8_G1bQFnKjgE1PQ/view" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-slides text-success fs-4 me-3"></i>
-                <div>
-                  <strong>Présentation Canva</strong>
-                </div>
-              </a>
-              <a href="docs/Rapport_Projet_CineTrack.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-text text-primary fs-4 me-3"></i>
-                <div>
-                  <strong>Rapport de Projet</strong>
-                </div>
-              </a>
+    <!-- ================= 2. PROJETS ================= -->
+    <section id="projets">
+      <div class="container">
+        <h2 class="section-title">Mes Réalisations Professionnelles</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="project-card p-4 h-100 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-danger-subtle text-danger mb-2">RP1</span>
+                <h4 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">SuperCar-Web</h4>
+                <p class="text-muted small">Application web full-stack (PHP/MySQL) pour une concession de véhicules d'occasions : catalogue dynamique, filtres et espace admin sécurisé.</p>
+              </div>
+              <button class="btn btn-outline-dark mt-4 w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalSupercar">Voir les détails</button>
             </div>
           </div>
-
+          <div class="col-md-4">
+            <div class="project-card p-4 h-100 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-warning-subtle text-warning-emphasis mb-2">RP2</span>
+                <h4 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">CineTrack</h4>
+                <p class="text-muted small">Application desktop (Java/PostgreSQL) dédiée à la gestion globale d'un cinéma, basée sur l'architecture MVC et le pattern DAO.</p>
+              </div>
+              <button class="btn btn-outline-dark mt-4 w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalCinetrack">Voir les détails</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="project-card p-4 h-100 shadow-sm d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-primary-subtle text-primary mb-2">Stage</span>
+                <h4 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">RJ5Z Construction LTD</h4>
+                <p class="text-muted small">Développement d'une application web interne de numérisation et suivi des factures et bons de livraison.</p>
+              </div>
+              <button class="btn btn-outline-dark mt-4 w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalStage">Voir les détails</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section Stage : RJ5Z Construction LTD -->
-    <section id="stage" class="page-section d-none py-5 bg-light-section border-bottom">
-      <div class="container py-4">
-        <div class="row align-items-center">
-          <div class="col-lg-6 mb-4 mb-lg-0">
-            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill mb-3">
-              Expérience Professionnelle 
-            </span>
-            <h2 class="fw-bold mb-3 text-dark">RJ5Z Construction LTD</h2>
-            
-            <div class="mb-3">
-              <h5 class="text-dark fs-6 fw-bold"><i class="bi bi-briefcase text-primary me-2"></i>Contexte & Déroulement du Stage</h5>
-              <p class="text-secondary small">
-                Stage du 1er juin au 10 juillet 2026 chez RJ5Z Construction LTD. Développement d'une application web interne en HTML, CSS, PHP et MySQL pour la numérisation et le suivi des factures/bons de livraison.
-              </p>
-            </div>
-
-            <div class="mb-3 p-3 bg-white rounded border border-light shadow-sm">
-              <h5 class="text-dark fs-6 fw-bold mb-2"><i class="bi bi-graph-up-arrow text-success me-2"></i>Bilan & Auto-évaluation</h5>
-              <p class="text-secondary small mb-0">
-                Malgré des difficultés initiales en back-end, travail autonome et persévérance pour concrétiser l'application.
-              </p>
-            </div>
-
-            <h5 class="mt-4 text-dark fs-6 fw-bold">Documents Officiels & Ressources</h5>
-            <div class="list-group shadow-sm">
-              <a href="https://www.canva.com/design/DAHaOGV_2rY/09MrZIjOk9f0kRK7taLKXQ/view" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-slides text-success fs-4 me-3"></i>
-                <div>
-                  <strong>Présentation Canva</strong>
-                </div>
-              </a>
-              <a href="docs/Bilan_Stage.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-journal-check text-warning fs-4 me-3"></i>
-                <div>
-                  <strong>Bilan de Stage</strong>
-                </div>
-              </a>
-              <a href="docs/Rapport_Stage.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-file-earmark-text text-primary fs-4 me-3"></i>
-                <div>
-                  <strong>Rapport de Stage</strong>
-                </div>
-              </a>
-              <a href="docs/Attestation_Stage.pdf" class="list-group-item list-group-item-action d-flex align-items-center py-3" target="_blank">
-                <i class="bi bi-patch-check text-success fs-4 me-3"></i>
-                <div>
-                  <strong>Attestation de Stage</strong>
-                </div>
-              </a>
-
-              <!-- Bouton Démo en ligne -->
-<a href="http://localhost/rj5z_facture/auth/connexion.php" class="list-group-item list-group-item-action d-flex align-items-center py-3 list-group-item-success" target="_blank">
-  <i class="bi bi-globe fs-4 me-3 text-success"></i>
-  <div>
-    <strong>Démo en ligne </strong>
-  </div>
-</a>
+   <!-- ================= 3. FORMATION ================= -->
+    <section id="formation">
+      <div class="container">
+        <h2 class="section-title">Ma Formation</h2>
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2025 - 2027</span>
+              <h5 class="fw-bold mt-1">MCCI Business School</h5>
+              <p class="text-muted small mb-1">BTS - SIO - SLAM - 2ème année</p>
             </div>
           </div>
-
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2023 - 2024</span>
+              <h5 class="fw-bold mt-1">Collège Le Flambeau</h5>
+              <p class="text-muted small mb-1">Baccalauréat - 2024</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2018 - 2023</span>
+              <h5 class="fw-bold mt-1">Destiny School</h5>
+              <p class="text-muted small mb-1">Brevet - 2022</p>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. EXPÉRIENCES ================= -->
+    <section id="experiences">
+      <div class="container">
+        <h2 class="section-title">Mes Expériences Professionnelles</h2>
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">Juin - Juillet 2026 (6 semaines)</span>
+              <h5 class="fw-bold mt-1">RJ5Z Construction LTD</h5>
+              <p class="text-muted small mb-1">Stagiaire Développeuse Web</p>
+              <p class="small text-secondary">Développement d'une application web interne de gestion des factures, vérification des documents et automatisation du suivi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. COMPÉTENCES & CONTACT ================= -->
+    <section id="competences" class="contact-section">
+      <div class="container py-4">
+        <h2 class="section-title text-white mb-5">Mes Compétences Techniques</h2>
+        <div class="row text-center text-md-start g-4 mb-5">
+          <div class="col-md-4">
+            <h4 class="footer-col-title">Front-end</h4>
+            <ul class="list-unstyled text-secondary">
+              <li>HTML5 / CSS3</li>
+              <li>JavaScript</li>
+              <li>Bootstrap</li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h4 class="footer-col-title">Back-end</h4>
+            <ul class="list-unstyled text-secondary">
+              <li>PHP</li>
+              <li>Java </li>
+              <li>Architecture MVC </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h4 class="footer-col-title">Bases de données</h4>
+            <ul class="list-unstyled text-secondary">
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>Modélisation MCD / MLD</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="border-secondary my-5" id="contact">
+
+        <div class="row align-items-center text-white pt-3">
+          <div class="col-md-6 mb-4 mb-md-0">
+            <h4 class="footer-col-title">Contact</h4>
+            <p class="text-secondary mb-1">Email : heenadjiva@gmail.com</p>
+            <p class="text-secondary mb-0">Adresse: Rue Labourdonnais, Ile Maurice</p>
+          </div>
+          
       </div>
     </section>
 
   </main>
 
-  <footer class="bg-white border-top text-center py-4 text-muted">
-    <div class="container">
-      <p class="mb-0"> Mon portfolio  | HEENA DJIVA</p>
-    </div>
-  </footer>
+  <!-- ================= MODALS DE DÉTAILS DES PROJETS ================= -->
 
+  <!-- Modal Supercar -->
+  <div class="modal fade" id="modalSupercar" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content p-4 rounded-4">
+        <div class="modal-header border-0">
+          <h3 class="fw-bold" style="font-family: 'Playfair Display', serif;">SuperCar-Web (RP1)</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Application web full-stack développée pour une concession de véhicules d'occasion.</p>
+          <hr>
+          <h5 class="mb-3">Documents & Ressources</h5>
+          <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item"><a href="docs/Contexte_SuperCar.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-file-pdf text-danger me-2"></i>Contexte du projet</a></li>
+            <li class="list-group-item">
+  <a href="https://www.canva.com/design/DAHaCN2HKjI/vnPOwqtinED_Rl3PIh591A/view" target="_blank" class="text-decoration-none">
+    <i class="bi bi-file-earmark-slides text-success me-2"></i>Présentation Canva
+  </a>
+</li>
+            <li class="list-group-item"><a href="docs/Présentation du stage (original).pdf " target="_blank" class="text-decoration-none"><i class="bi bi-file-text text-primary me-2"></i>Rapport de projet</a></li>
+            <li class="list-group-item"><a href="docs/Schema_de_donnees.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-diagram-3 text-warning me-2"></i>Schéma de données (MCD/MLD)</a></li>
+            <li class="list-group-item"><a href="docs/Fiche_Descriptive_SuperCar.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-check-circle text-success me-2"></i>Fiche descriptive</a></li>
+          </ul>
+          <a href="http://localhost/supercar-web" target="_blank" class="btn btn-dark w-100 rounded-pill py-2" style="background-color: #2c221e;">
+            <i class="bi bi-box-arrow-up-right me-2"></i>Tester la Démo en Ligne
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal CineTrack -->
+  <div class="modal fade" id="modalCinetrack" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content p-4 rounded-4">
+        <div class="modal-header border-0">
+          <h3 class="fw-bold" style="font-family: 'Playfair Display', serif;">CineTrack (RP2)</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Application desktop Java/PostgreSQL de gestion cinématographique avec architecture MVC et DAO.</p>
+          <hr>
+          <h5 class="mb-3">Documents & Ressources</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><a href="docs/Contexte_Cinetrack.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-file-pdf text-danger me-2"></i>Contexte du projet</a></li>
+            <li class="list-group-item">
+  <a href="https://canva.link/tib7i2rz82rmibm" target="_blank" class="text-decoration-none">
+    <i class="bi bi-file-earmark-slides text-success me-2"></i>Présentation Canva 
+  </a>
+</li>
+            <li class="list-group-item"><a href="docs/Rapport_Projet_CineTrack.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-file-text text-primary me-2"></i>Rapport de projet</a></li>
+            <li class="list-group-item"><a href="docs/UML_CineTrack.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-diagram-3 text-warning me-2"></i>Diagramme UML / DAO</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Stage -->
+  <div class="modal fade" id="modalStage" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content p-4 rounded-4">
+        <div class="modal-header border-0">
+          <h3 class="fw-bold" style="font-family: 'Playfair Display', serif;">Stage RJ5Z Construction LTD</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted">Application web interne de numérisation et suivi des factures et bons de livraison.</p>
+          <hr>
+          <h5 class="mb-3">Documents de Stage</h5>
+          <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item">
+  <a href="" target="_blank" class="text-decoration-none">
+    <i class="bi bi-file-earmark-slides text-success me-2"></i>Présentation Canva
+  </a>
+</li>
+            <li class="list-group-item"><a href="docs/Bilan_Stage.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-journal-check text-warning me-2"></i>Bilan de Stage</a></li>
+            <li class="list-group-item"><a href="docs/Rapport_Stage.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-file-text text-primary me-2"></i>Rapport de Stage</a></li>
+            <li class="list-group-item"><a href="docs/Attestation_Stage.pdf" target="_blank" class="text-decoration-none"><i class="bi bi-patch-check text-success me-2"></i>Attestation de Stage</a></li>
+          </ul>
+          <a href="http://localhost/portfolio/#projets" target="_blank" class="btn btn-success w-100 rounded-pill py-2">
+            <i class="bi bi-box-arrow-up-right me-2"></i>Accéder à l'application de stage
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script>
 </body>
 </html>

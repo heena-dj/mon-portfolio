@@ -10,17 +10,21 @@ document.addEventListener('DOMContentLoaded', () => {
       // Masquer toutes les sections
       sections.forEach(sec => sec.classList.add('d-none'));
 
-      // Afficher uniquement la section cible
-      const activeSection = document.getElementById(targetId);
-      if (activeSection) {
-        activeSection.classList.remove('d-none');
+      // Afficher la section cible
+      const targetSection = document.getElementById(targetId);
+      if (targetSection) {
+        targetSection.classList.remove('d-none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Mettre à jour l'état actif dans la navbar
+      // Mettre à jour l'état actif dans le menu du haut
       navLinks.forEach(l => l.classList.remove('active'));
-      if (link.classList.contains('nav-link')) {
-        link.classList.add('active');
-      }
+      // Active tous les liens qui pointent vers ce même target
+      navLinks.forEach(l => {
+        if (l.getAttribute('data-target') === targetId) {
+          l.classList.add('active');
+        }
+      });
     });
   });
 });
